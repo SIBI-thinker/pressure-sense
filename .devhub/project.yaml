@@ -1,0 +1,27 @@
+name: SMART_AFO_AI_V2
+summary: Load cells + HX711 -> ESP32 -> Bluetooth or USB -> Streamlit dashboard showing live force, pressure and weight-bearing against a personal target.
+kind: app
+status: active
+tags: [python, streamlit, esp32, arduino, hx711, load-cell]
+setup:
+- {name: Install, cmd: uv sync}
+run:
+- {name: Dashboard, cmd: uv run streamlit run dashboard/app.py, port: 8501, url: "http://localhost:8501"}
+test:
+- {name: Tests, cmd: uv run pytest -q}
+provides:
+- name: esp32_link
+  kind: module
+  path: ai/esp32_link.py
+  summary: Background USB serial reader for CSV-sending microcontrollers, with reconnect, commands and CSV recording.
+  use: "link = Esp32Link('COM5'); link.frame(seconds=30); link.send('t'); link.close()"
+- name: ble_serial
+  kind: module
+  path: ai/ble_serial.py
+  summary: Bluetooth LE Nordic UART connection with a serial-port interface (readline, write, close).
+  use: "Esp32Link('SMART-AFO', opener=open_ble)"
+- name: hx711-firmware
+  kind: module
+  path: esp32/smart_afo_esp32
+  summary: ESP32 load cell firmware with zero and calibration over serial, kept in flash.
+  use: Upload with Arduino IDE; needs HX711 Arduino Library 0.7.5.

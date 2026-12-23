@@ -1,0 +1,4 @@
+# Workspace bulletins from DevHub and what this project did about them.
+# status: planned | done | skipped (with a note). Written by DevHub and agents (mark_bulletin).
+2026-12-efficient-software-and-ui: {date: '2026-12-23', note: Project files created; budgets and DESIGN.md planned
+    in FIX_FEATURES.md, status: planned}

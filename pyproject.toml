@@ -1,0 +1,23 @@
+[project]
+name = "smart-afo-ai-v2"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "bleak>=3.1.0",
+    "joblib>=1.6.0",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "plotly>=7.2.0",
+    "pyserial>=3.5",
+    "scikit-learn>=1.10.0",
+    "streamlit>=1.68.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
